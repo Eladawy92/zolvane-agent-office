@@ -1,0 +1,29 @@
+# Zolvane Agent Office - self-hosted n8n on your own VPS (Phase 2)
+#
+# - n8n is bound to 127.0.0.1 only. Reach it through a reverse proxy with
+#   HTTPS (Caddy or nginx) or an SSH tunnel - never expose port 5678 directly.
+# - Copy .env.example to .env, fill in your own values, and never commit .env.
+# - Back up N8N_ENCRYPTION_KEY outside this server. If you lose it, every
+#   credential stored inside n8n becomes unreadable.
+# - n8n is licensed by its maker under the Sustainable Use License
+#   (fair-code). Use it for your own internal business processes. This
+#   template does not grant any right to resell or re-host n8n for others.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: zolvane-n8n
+    restart: unless-stopped
+    environment:
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:?Set N8N_ENCRYPTION_KEY in .env}
+      - GENERIC_TIMEZONE=${GENERIC_TIMEZONE:-Europe/Amsterdam}
+      - TZ=${GENERIC_TIMEZONE:-Europe/Amsterdam}
+      - WEBHOOK_URL=${WEBHOOK_URL:-}
+      - N8N_EDITOR_BASE_URL=${N8N_EDITOR_BASE_URL:-}
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
+    name: n8n_data

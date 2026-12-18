@@ -1,0 +1,38 @@
+# Secrets and local configuration - never commit these
+.env
+*.env
+!.env.example
+*.key
+*.pem
+credentials*
+*secret*
+
+# Local agent and editor state
+.claude/
+.openclaw/
+mempalace-data/
+n8n_data/
+
+# Dependencies and build output
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+
+# Internal ZOLVANE notes - never publish in this repository
+BUILD-REPORT.md
+website-page-draft.md
+docs/SELLING.md
